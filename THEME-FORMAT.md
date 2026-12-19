@@ -8,7 +8,22 @@ identically so a theme made on the page looks exactly the same in the app
 ## File
 
 - Extension: `.lipiktheme`
-- Content: UTF-8 JSON, one object. No code, no external references.
+- Content: **encrypted binary only** (since 2026-12-19). A plain-text
+  JSON file is NOT a valid `.lipiktheme` — exporters must never write
+  one and the app importer must reject one (no legacy plain files).
+  Byte layout, in order:
+  1. Magic: ASCII `LPKT1` (5 bytes).
+  2. Version byte: `1` (1 byte). Any other value rejects the file.
+  3. Nonce: 12 random bytes, fresh for every export (never reused).
+  4. Ciphertext + tag: AES-256-GCM encryption of the UTF-8 JSON
+     described below, with the 16-byte GCM authentication tag appended
+     after the ciphertext (WebCrypto / Android `AES/GCM/NoPadding`
+     default layout). No additional authenticated data.
+- The 256-bit key is shared by Lipik Studio and the app importer and
+  is never written in this document or in the theme file. Decryption
+  or tag-verification failure rejects the whole file.
+- The decrypted plaintext is UTF-8 JSON, one object. No code, no
+  external references. Everything below describes that JSON.
 - Hard caps (importer must reject above these, never crash):
   - Whole file ≤ 900 KB.
   - Background image decoded bytes ≤ 512,000 (500 KB).
@@ -446,7 +461,9 @@ spacebar photo artwork are affected by neither.
 
 1. Validate everything before applying anything. On any failure: show a
    friendly error, keep the current theme untouched. Never crash,
-   never half-apply.
+   never half-apply. The file must be the sealed binary above (magic
+   `LPKT1`, version byte `1`): plain JSON, a wrong magic/version, or a
+   failed AES-256-GCM decryption/tag check rejects the file.
 2. Import changes **colours, background, letter font face, hints,
    capitals and icon style only**. Style, key shape/size, keyboard height,
    number row, letter/suggestion size and every app setting stay
@@ -471,7 +488,9 @@ spacebar photo artwork are affected by neither.
 
 ## Export rules (page and app)
 
-- Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
+- Always write the sealed binary above — never a plain JSON file.
+  The JSON inside always carries `format`, `schemaVersion: 1`,
+  `variants.day`, and mirrors the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
   `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `letterOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
@@ -479,7 +498,9 @@ spacebar photo artwork are affected by neither.
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
   `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), `letterOpacity: 100` (or `background.letterOpacity`), `blur: 0`, `glass: 0`, strip = adjusted board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
-- Round-trip: export → import → export must produce an identical theme.
+- Round-trip: export → import → export must produce an identical theme
+  (the sealed bytes differ each time — fresh nonce — the theme inside
+  is identical).
 
 ## Importer precedence and surfaces
 
