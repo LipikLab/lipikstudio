@@ -24,6 +24,13 @@ identically so a theme made on the page looks exactly the same in the app
   or tag-verification failure rejects the whole file.
 - The decrypted plaintext is UTF-8 JSON, one object. No code, no
   external references. Everything below describes that JSON.
+- Sealed text forms (page only, since 2026-12-20): "Copy code"
+  emits `LPKT1.` + base64url of the exact sealed bytes above, and
+  "Copy share link" puts base64url of the same sealed bytes in the
+  `#t=` URL fragment (photo fields nulled, as before). The page
+  opens only these sealed forms for paste/share; plain JSON paste
+  and old plain share links are rejected. The app does not consume
+  copy codes or share links, so no app change is needed.
 - Hard caps (importer must reject above these, never crash):
   - Whole file ≤ 900 KB.
   - Background image decoded bytes ≤ 512,000 (500 KB).
