@@ -24,6 +24,8 @@ types can never be confused. Plain JSON is not a valid layout file.
 - `rows`: 3–5 letter rows, 5–12 keys per row.
 - `symbols`: 3–5 symbol-board rows, 5–12 keys per row, same key
   shape. The symbols board is fully editable in the maker.
+- `symbols2`: the second symbols board (the `=<\` page), same
+  shape and limits, also fully editable.
 - `bottom`: exactly 2 editable punctuation keys (left of globe,
   right of spacebar). Spacebar, Enter, globe and the symbols key
   stay app-owned and are never in the file.
