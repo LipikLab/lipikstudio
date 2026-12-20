@@ -23,9 +23,23 @@ types can never be confused. Plain JSON is not a valid layout file.
   (number row never appears on a 5-row layout)
 - `rows`: 3–5 letter rows, 5–12 keys per row.
 - `symbols`: 3–5 symbol-board rows, 5–12 keys per row, same key
-  shape. The symbols board is fully editable in the maker.
+  shape. Default is the app's own symbol board for the layout's
+  language: localized digits row (the `% \ | = [ ] < > { }` row is
+  carried as digit popups, exactly as the app does when the number
+  row is off; with the number row on the app shows both rows),
+  `@ # <currency> _ & - + ( ) /`, then `* " ' : ; ! ?` with the
+  app-owned `=<\` key at the left of that row and backspace at the
+  right. Arabic/Urdu-family languages default to the app's Arabic
+  symbol board (`٬ ٫ <currency> _ & - + ( )`, `* « » : ؛ ! ؟`).
+  Currency key follows the app's per-language currency. Fully
+  editable in the maker.
 - `symbols2`: the second symbols board (the `=<\` page), same
-  shape and limits, also fully editable.
+  shape and limits, also fully editable. Default is the app's:
+  `~ \` | • √ π ÷ × ¶ ∆`, the currency popup keys then
+  `^ ° = { }`, then `\ © ® ™ % [ ]` with app-owned `?123` at the
+  left of that row. Bottom row on both symbol boards is app-owned:
+  ABC, comma (or `<` on symbols2), numpad key, spacebar (layout
+  name), period (or `>` on symbols2), Enter.
 - `bottom`: exactly 2 editable punctuation keys (left of globe,
   right of spacebar). Spacebar, Enter, globe and the symbols key
   stay app-owned and are never in the file.
