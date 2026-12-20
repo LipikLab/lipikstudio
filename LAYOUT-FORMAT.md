@@ -10,7 +10,9 @@ types can never be confused. Plain JSON is not a valid layout file.
 
 ## JSON
 - `format`: `"lipik-layout"`, `schemaVersion`: `1`
-- `name` (≤40 chars), `author` (≤40, may be empty),
+- `name` (≤40 chars) — the name the user gives; it shows on the
+  preview board spacebar in the maker and must show on the
+  spacebar in the app too. `author` (≤40, may be empty),
   `generator`: `"Made with Lipik Studio"`
 - `language`: `bn|en|chakma|marma|mro|sylheti|hi|ar|ur`
 - `binding`: `bn-fixed|en-fixed|none`
