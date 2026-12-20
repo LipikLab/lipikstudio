@@ -14,7 +14,7 @@ types can never be confused. Plain JSON is not a valid layout file.
   preview board spacebar in the maker and must show on the
   spacebar in the app too. `author` (≤40, may be empty),
   `generator`: `"Made with Lipik Studio"`
-- `language`: `bn|en|chakma|marma|mro|sylheti|hi|ar|ur|sat|mni|ckb|zgh|sd|ps|pnb`
+- `language`: `bn|en|chakma|marma|mro|sylheti|hi|ar|ur|sat|mni|ckb|zgh|sd|ps|pnb|as|brx|mai|or|pa|ug|ku`
 - `binding`: `bn-fixed|en-fixed|none`
 - `direction`: `ltr|rtl`
 - `heightDp`: always `200` (the maker has no height option; the
