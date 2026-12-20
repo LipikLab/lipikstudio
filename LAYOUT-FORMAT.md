@@ -45,7 +45,7 @@ types can never be confused. Plain JSON is not a valid layout file.
   stay app-owned and are never in the file.
 - Key: `{out, shift?, popup?}` — `out` is both the label and what
   the key types (no separate output field). Label ≤4 graphemes,
-  shift ≤4 graphemes (may be absent/empty), popup ≤10 items,
+  shift ≤4 graphemes (may be absent/empty), popup ≤14 items,
   each ≤4 graphemes.
 
 ## Validation (app, later)
