@@ -15,12 +15,14 @@ types can never be confused. Plain JSON is not a valid layout file.
 - `language`: `bn|en|chakma|marma|mro|sylheti|hi|ar|ur`
 - `binding`: `bn-fixed|en-fixed|none`
 - `direction`: `ltr|rtl`
-- `heightDp`: 200–300 (designed height; the app's own height setting
-  scales it — user setting is final)
+- `heightDp`: always `200` (the maker has no height option; the
+  app's own height setting is final)
 - `shiftKey`: boolean, `numberRow`: boolean
   (number row never appears on a 5-row layout)
-- `rows`: 3–5 letter rows, 5–12 keys per row. Bottom row is
-  app-owned and never in the file.
+- `rows`: 3–5 letter rows, 5–12 keys per row.
+- `bottom`: exactly 2 editable punctuation keys (left of globe,
+  right of spacebar). Spacebar, Enter, globe and the symbols key
+  stay app-owned and are never in the file.
 - Key: `{out, shift?, popup?}` — `out` is both the label and what
   the key types (no separate output field). Label ≤4 graphemes,
   shift ≤4 graphemes (may be absent/empty), popup ≤10 items,
