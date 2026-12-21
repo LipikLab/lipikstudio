@@ -52,3 +52,16 @@ types can never be confused. Plain JSON is not a valid layout file.
 Strict: wrong types/ranges reject the whole file; unknown fields
 ignored; newer schemaVersion rejected with an update message.
 Encryption is obfuscation, not trust — validate everything.
+
+## Foreign format import (page only, 2026-12-22)
+
+The maker's Open file also accepts other layout formats and converts
+them into the maker for checking/editing; Download always writes the
+sealed `.lipiklayout` above. Accepted: generic JSON (`rows`/`keys`/
+`layout` arrays of strings or `{out|label|keyLabel|text|value|code,
+shift, popup}` objects), Android/HeliBoard-style keyboard XML
+(`Row`/`Key` with `keyLabel`/`codes`/`popupCharacters`), and
+CSV/TSV/plain text (one row per line). Maker limits apply on import
+(first 5 rows, first 12 keys per row; shift/delete/space/enter/
+symbols/globe cells dropped as app-owned). Excel `.xlsx` is not
+accepted. No app change needed for this.
