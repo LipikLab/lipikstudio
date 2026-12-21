@@ -546,13 +546,18 @@ these before themes using them look the same in the app:**
   with the decoded image ≤60 KB. Face draws cover/centre over the key
   face; label ink follows the gradient start colour. Invalid entry
   rejects the whole file on the page.
-- `keyDesign`: `none|soft|outline|glass|metal|pill|sharp` (default
-  `none`; unknown imports as `none`). Visual only — corner/border/
-  shadow/sheen. It must never change key size, gap, row pitch or
-  keyboard height.
-- `tapEffect`: `none|glow|press|flash` (default `none`; unknown
-  imports as `none`). Pressed-state visual only, no animation loop,
-  no video.
+- `keyDesign`: `none|crystal|neon|matte|glossy|pearl|carbon|marble|
+  wood|soft|outline|glass|metal|pill|sharp` (default `none`;
+  unknown imports as `none`). Visual only — corner/border/shadow/
+  sheen/pattern finish. It must never change key size, gap, row
+  pitch or keyboard height. In the Studio UI (2026-12-22) the four
+  base styles (`suggestedStyle`: flat/bordered/rounded/mechanical)
+  and these designs share one "Key Style" list: picking a base style
+  exports `keyDesign:"none"`; picking a design keeps the current
+  base style in `suggestedStyle` and exports that design here.
+- `tapEffect`: `none|glow|press|flash|ripple|bounce|zoom|fade|wave|
+  sparkle|shake|pop` (default `none`; unknown imports as `none`).
+  Pressed-state visual only, no animation loop, no video.
 - `customFont`: `null` or `{name, dataUrl}` — TTF/OTF/WOFF/WOFF2,
   decoded ≤300 KB, name ≤80 chars. When present it wins over `font`
   for key labels/hints/strip while the theme is active; removing the
