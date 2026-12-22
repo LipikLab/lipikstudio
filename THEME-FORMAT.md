@@ -69,8 +69,6 @@ identically so a theme made on the page looks exactly the same in the app
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
-| `keyShadow` | number 0–200 | Extra soft shadow under key faces (see Key shadow & roundness). |
-| `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key shadow & roundness). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -94,9 +92,7 @@ A file with no `variants` is a day-only theme built from the top-level
     "accent": "#rrggbb",
     "shadow": "#rrggbb",
     "border": "#rrggbb",
-    "stripText": "#rrggbb",
-    "pressed": "#rrggbb",
-    "popup": "#rrggbb"
+    "stripText": "#rrggbb"
   },
   "gradient": true,
   "angle": 135,
@@ -109,7 +105,7 @@ A file with no `variants` is a day-only theme built from the top-level
 }
 ```
 
-- All colour fields except `strip`, `stripText`, `pressed`, `popup` are required in a variant; each
+- All colour fields except `strip`, `stripText` are required in a variant; each
   present field must match `^#[0-9a-fA-F]{6}$`. Any invalid colour
   rejects the whole file. Missing `strip` (older files) = the app's adjusted board colour
   (HSL lightness −0.06, or +0.06/+0.09 when the board is very dark).
@@ -122,10 +118,7 @@ A file with no `variants` is a day-only theme built from the top-level
   `accent` = Enter key, `shadow` = Mechanical shadow only,
   `border` = Mechanical key outline only, `stripText` = suggestion
   strip text (optional; missing = text/contrast rule as before),
-  `pressed` = pressed key face for every key (optional; missing =
-  adjusted face colour per key as before), `popup` = long-press
-  popup background (optional; missing = key colour). **App support
-  needed** for stripText/pressed/popup; older apps ignore them.
+  **App support needed** for stripText; older apps ignore it.
   (Flat/Rounded/Bordered
   draw no outline; Bordered's bottom bevel is the face colour
   multiplied by 169/255, never the `border` colour).
@@ -376,33 +369,11 @@ keyboard rect incl. strip.
   Bordered keeps its bottom bevel in addition. Flat bare keys have no
   face and get no sheen. **App: precompute once at apply** (blurred
   background copy clipped to key shape, like `blur`); never per frame.
-- Any non-number or out-of-range `blur`/`glass`/`keyShadow`/`keyRoundness` rejects the whole
+- Any non-number or out-of-range `blur`/`glass` rejects the whole
   file. Older files without them import as `blur: 0, glass: 0`
   (falling back to `background.blur`/`background.glass` when present).
   Page export always writes both top-level fields and mirrors them
   into `background` when a photo exists.
-
-## Key shadow & roundness (top level)
-
-```json
-{ "keyShadow": 40, "keyRoundness": 150 }
-```
-
-- `keyShadow` 0–200 (default 0): extra soft drop shadow under every
-  key face, `0 (0.4cqw×k) (0.8cqw×k) rgba(0,0,0,0.42×k)` where
-  `k = keyShadow/100` and cqw = board width/100. Mechanical keeps its
-  hard shadow in addition. **App support needed:** draw the shadow in
-  the key background drawable (precomputed), zero typing cost.
-- `keyRoundness` 0–300 (default 100): key corner radius multiplier,
-  `radius = styleDefaultRadius × keyRoundness/100` (Flat 0.85cqw,
-  Bordered/default 1.27cqw, Mechanical 1.17cqw, Rounded 42.8%/32.2%).
-  Bottom pill keys (symbols/space/enter in Flat/Rounded) stay pills.
-  **App support needed:** scale the key background corner radius;
-  visual only, never key size/gap/height.
-- Older files without them import as `keyShadow: 0, keyRoundness: 100`.
-  Page export always writes both top-level fields. Board blur slider
-  writes the existing `blur` field; Letter size writes `fontScale`;
-  Gradient angle writes `angle` — no new fields for those.
 
 ## Key opacity & letter opacity (top level, with or without a photo)
 
