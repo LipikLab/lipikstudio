@@ -70,6 +70,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
+| `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
 | `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
@@ -454,6 +455,11 @@ spacebar photo artwork are affected by neither.
   with or without a photo. Older files fall back to
   `background.specialKeyOpacity`, else `null`. Any other value
   rejects the whole file.
+- `specialOpacity` `{space, enter, symbols}` (default all `null`):
+  each special key's own opacity 0–100, overriding
+  `specialKeyOpacity` for that key only (same alpha rule); `null`
+  follows `specialKeyOpacity`, else `keyOpacity`. Older files
+  without it import as all-`null`. Any other value rejects the file.
 - Page export always writes all three top-level fields and mirrors
   them into `background` when a photo exists, so export → import →
   export is identical. Alpha is applied once at theme apply/draw
