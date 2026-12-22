@@ -70,6 +70,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
+| `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
@@ -393,6 +394,22 @@ keyboard rect incl. strip.
   Page export always writes the top-level field. Board blur slider
   writes the existing `blur` field; Letter size writes `fontScale`;
   Gradient angle writes `angle` — no new fields for those.
+
+## Strip brightness (top level)
+
+```json
+{ "stripBrightness": 50 }
+```
+
+- `stripBrightness` 0–100 (default 50): when a background photo shows
+  through the suggestion strip (no explicit strip colour, no strip
+  photo), the strip area is dimmed to this percentage of the board's
+  brightness — overlay alpha `1 - stripBrightness/100`. 100 = same as
+  board, 0 = black. Explicit strip colour / strip photo win and are
+  never dimmed. **App support needed:** draw the dim overlay over the
+  strip area only; visual only.
+- Older files without it import as `stripBrightness: 50`.
+  Page export always writes the top-level field.
 
 ## Key opacity & letter opacity (top level, with or without a photo)
 
