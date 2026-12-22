@@ -93,7 +93,10 @@ A file with no `variants` is a day-only theme built from the top-level
     "hint":   "#rrggbb",
     "accent": "#rrggbb",
     "shadow": "#rrggbb",
-    "border": "#rrggbb"
+    "border": "#rrggbb",
+    "stripText": "#rrggbb",
+    "pressed": "#rrggbb",
+    "popup": "#rrggbb"
   },
   "gradient": true,
   "angle": 135,
@@ -106,7 +109,7 @@ A file with no `variants` is a day-only theme built from the top-level
 }
 ```
 
-- All colour fields except `strip` are required in a variant; each
+- All colour fields except `strip`, `stripText`, `pressed`, `popup` are required in a variant; each
   present field must match `^#[0-9a-fA-F]{6}$`. Any invalid colour
   rejects the whole file. Missing `strip` (older files) = the app's adjusted board colour
   (HSL lightness −0.06, or +0.06/+0.09 when the board is very dark).
@@ -117,7 +120,13 @@ A file with no `variants` is a day-only theme built from the top-level
   `key` = letter keys, `func` = function keys (shift, delete, …),
   `text` = letter colour, `hint` = corner hint colour,
   `accent` = Enter key, `shadow` = Mechanical shadow only,
-  `border` = Mechanical key outline only (Flat/Rounded/Bordered
+  `border` = Mechanical key outline only, `stripText` = suggestion
+  strip text (optional; missing = text/contrast rule as before),
+  `pressed` = pressed key face for every key (optional; missing =
+  adjusted face colour per key as before), `popup` = long-press
+  popup background (optional; missing = key colour). **App support
+  needed** for stripText/pressed/popup; older apps ignore them.
+  (Flat/Rounded/Bordered
   draw no outline; Bordered's bottom bevel is the face colour
   multiplied by 169/255, never the `border` colour).
 - `gradient` default `false`; `angle` default `135`, range 0–360.
