@@ -71,6 +71,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
+| `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
 
@@ -487,6 +488,19 @@ spacebar photo artwork are affected by neither.
   as the background, against the spacebar rect instead of the keyboard
   rect. Decode/scale once at import/apply, never per frame/keystroke.
 
+## Strip photo object
+
+Same shape and rules as the spacebar photo object above
+(`dataUrl`/`opacity`/`zoom`/`posX`/`posY`, decoded ≤ 100 KB, same
+page cap rule, max 2400×360 on re-encode), shared by both variants,
+`null`/absent = no photo. Drawn clipped to the suggestion strip rect
+only, over the strip colour (and over a background photo), under the
+strip text/icons. `opacity` 10–100 is the photo strength over the
+strip colour; `zoom` 100–300, `posX`/`posY` 0–100, same CSS
+cover/percentage mapping against the strip rect. Decode/scale once at
+import/apply, never per frame/keystroke. **App support needed** —
+older apps ignore `stripPhoto` and show the plain strip.
+
 ## Import rules (app)
 
 1. Validate everything before applying anything. On any failure: show a
@@ -522,7 +536,7 @@ spacebar photo artwork are affected by neither.
   The JSON inside always carries `format`, `schemaVersion: 1`,
   `variants.day`, and mirrors the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `letterOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
+  `special`, `spacebar`, `stripPhoto`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `letterOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
