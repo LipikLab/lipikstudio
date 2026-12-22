@@ -72,10 +72,6 @@ identically so a theme made on the page looks exactly the same in the app
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
-| `keyFaces` | object | Optional per-key gradient/photo faces, shared by both variants (see below). |
-| `keyDesign` | string | Optional visual-only key design (see below). |
-| `tapEffect` | string | Optional tap effect (see below). |
-| `customFont` | object \| null | Optional user-uploaded font travelling in the file (see below). |
 
 Unknown fields: ignore. Missing optional fields: use defaults below.
 A file with no `variants` is a day-only theme built from the top-level
@@ -533,36 +529,6 @@ spacebar photo artwork are affected by neither.
   Roboto → Noto Sans Bengali → Hind Siliguri, in that order.
 - Pressed painted/special faces show the adjusted colour at the
   same alpha, like every other faced key.
-
-## Final-6 additions (2026-12-22, page live; app importer pending)
-
-Optional additions inside schemaVersion 1; older readers ignore them,
-older files import with the defaults. **App importer must implement
-these before themes using them look the same in the app:**
-
-- `keyFaces`: object, ≤200 entries, key ids as `painted`. Each value
-  is `{type:"gradient", a:"#rrggbb", b:"#rrggbb", angle:0-360}` or
-  `{type:"image", dataUrl:"data:image/(jpeg|png|webp);base64,..."}`
-  with the decoded image ≤60 KB. Face draws cover/centre over the key
-  face; label ink follows the gradient start colour. Invalid entry
-  rejects the whole file on the page.
-- `keyDesign`: `none|crystal|neon|matte|glossy|pearl|carbon|marble|
-  wood|soft|outline|glass|metal|pill|sharp` (default `none`;
-  unknown imports as `none`). Visual only — corner/border/shadow/
-  sheen/pattern finish. It must never change key size, gap, row
-  pitch or keyboard height. In the Studio UI (2026-12-22) the four
-  base styles (`suggestedStyle`: flat/bordered/rounded/mechanical)
-  and these designs share one "Key Style" list: picking a base style
-  exports `keyDesign:"none"`; picking a design keeps the current
-  base style in `suggestedStyle` and exports that design here.
-- `tapEffect`: `none|glow|press|flash|ripple|bounce|zoom|fade|wave|
-  sparkle|shake|pop` (default `none`; unknown imports as `none`).
-  Pressed-state visual only, no animation loop, no video.
-- `customFont`: `null` or `{name, dataUrl}` — TTF/OTF/WOFF/WOFF2,
-  decoded ≤300 KB, name ≤80 chars. When present it wins over `font`
-  for key labels/hints/strip while the theme is active; removing the
-  theme restores the user's own font. Invalid/oversize rejects the
-  whole file on the page. The 900 KB whole-file cap still applies.
 
 Contrast warning is page-only (no file field): the page warns when
 letter/hint contrast is low, download is never blocked.
