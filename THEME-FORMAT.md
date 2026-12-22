@@ -69,6 +69,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
+| `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -369,11 +370,28 @@ keyboard rect incl. strip.
   Bordered keeps its bottom bevel in addition. Flat bare keys have no
   face and get no sheen. **App: precompute once at apply** (blurred
   background copy clipped to key shape, like `blur`); never per frame.
-- Any non-number or out-of-range `blur`/`glass` rejects the whole
+- Any non-number or out-of-range `blur`/`glass`/`keyRoundness` rejects the whole
   file. Older files without them import as `blur: 0, glass: 0`
   (falling back to `background.blur`/`background.glass` when present).
   Page export always writes both top-level fields and mirrors them
   into `background` when a photo exists.
+
+## Key roundness (top level)
+
+```json
+{ "keyRoundness": 150 }
+```
+
+- `keyRoundness` 0–300 (default 100): key corner radius multiplier,
+  `radius = styleDefaultRadius × keyRoundness/100` (Flat 0.85cqw,
+  Bordered/default 1.27cqw, Mechanical 1.17cqw, Rounded 42.8%/32.2%).
+  Bottom pill keys (symbols/space/enter in Flat/Rounded) stay pills.
+  **App support needed:** scale the key background corner radius;
+  visual only, never key size/gap/height.
+- Older files without it import as `keyRoundness: 100`.
+  Page export always writes the top-level field. Board blur slider
+  writes the existing `blur` field; Letter size writes `fontScale`;
+  Gradient angle writes `angle` — no new fields for those.
 
 ## Key opacity & letter opacity (top level, with or without a photo)
 
