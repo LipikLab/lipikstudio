@@ -52,7 +52,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `author` | string | Creator name, may be empty. Non-string rejects the file; longer than 40 chars truncates. Shown in the import preview and theme list ("by <author>") when non-empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
 | `numberRow` | boolean | Show the 1–0 row above the letters (see Number row). |
-| `fontScale` | number | Letter size scale, 0.5–1.35 (see Font). |
+| `fontScale` | number | Letter size scale, 0.4–1.6 (see Font). |
 | `showHints` | boolean | Show small corner hints on keys (see Font). |
 | `uppercase` | boolean | English letters in capitals (see Font). |
 | `snowCap` | boolean | White snow cap band on every key face (see Font). |
@@ -67,10 +67,10 @@ identically so a theme made on the page looks exactly the same in the app
 | `hintExplicit` | boolean | Day variant hint-ink mode (mirror, see Variant). |
 | `labelPainted` | object | Day variant per-key label colours (mirror, see Variant). |
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
-| `blur` | number 0–40 | Blur under keys (see Blur & glass). |
+| `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
-| `keyShadow` | number 0–100 | Extra soft shadow under key faces (see Key shadow & roundness). |
-| `keyRoundness` | number 0–200 | Key corner radius scale, 100 = style default (see Key shadow & roundness). |
+| `keyShadow` | number 0–200 | Extra soft shadow under key faces (see Key shadow & roundness). |
+| `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key shadow & roundness). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -228,7 +228,7 @@ have no Bangla glyphs, so Bangla letters
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
-- `fontScale` default `1`, range 0.5–1.35: validated and preserved
+- `fontScale` default `1`, range 0.4–1.6: validated and preserved
   on round-trip, but **ignored for sizing in the app** (v473,
   vc4552): the app's own key-letter size and suggestion size
   settings always win. Only the font face and its intrinsic
@@ -352,9 +352,9 @@ keyboard rect incl. strip.
 { "blur": 12, "glass": 40 }
 ```
 
-- `blur` 0–40 (default 0): blur radius **under the key faces only**,
+- `blur` 0–80 (default 0): blur radius **under the key faces only**,
   `blur × 2` board units on a 1080-wide board (the effect is doubled:
-  40 = the old 80; scale linearly with the real keyboard width). Only meaningful with a background photo: the photo
+  80 = the old 160; scale linearly with the real keyboard width). Only meaningful with a background photo: the photo
   behind each key face is blurred, the gaps between keys and the strip
   stay sharp. Flat's bare keys (no face) and Rounded's bare bottom
   keys get no blur rectangle — same no-face rule as key opacity.
@@ -388,12 +388,12 @@ keyboard rect incl. strip.
 { "keyShadow": 40, "keyRoundness": 150 }
 ```
 
-- `keyShadow` 0–100 (default 0): extra soft drop shadow under every
+- `keyShadow` 0–200 (default 0): extra soft drop shadow under every
   key face, `0 (0.4cqw×k) (0.8cqw×k) rgba(0,0,0,0.42×k)` where
   `k = keyShadow/100` and cqw = board width/100. Mechanical keeps its
   hard shadow in addition. **App support needed:** draw the shadow in
   the key background drawable (precomputed), zero typing cost.
-- `keyRoundness` 0–200 (default 100): key corner radius multiplier,
+- `keyRoundness` 0–300 (default 100): key corner radius multiplier,
   `radius = styleDefaultRadius × keyRoundness/100` (Flat 0.85cqw,
   Bordered/default 1.27cqw, Mechanical 1.17cqw, Rounded 42.8%/32.2%).
   Bottom pill keys (symbols/space/enter in Flat/Rounded) stay pills.
