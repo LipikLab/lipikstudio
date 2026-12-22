@@ -68,7 +68,9 @@ identically so a theme made on the page looks exactly the same in the app
 | `labelPainted` | object | Day variant per-key label colours (mirror, see Variant). |
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
 | `blur` | number 0–40 | Blur under keys (see Blur & glass). |
-| `glass` | number 0–100 | Key glass sheen (see Blur & glass). |
+| `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
+| `keyShadow` | number 0–100 | Extra soft shadow under key faces (see Key shadow & roundness). |
+| `keyRoundness` | number 0–200 | Key corner radius scale, 100 = style default (see Key shadow & roundness). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -354,21 +356,44 @@ keyboard rect incl. strip.
   colour/alpha. Never blur per frame or per keystroke; typing cost
   must be zero. Page preview uses CSS `backdrop-filter` with the same
   radius scaling for WYSIWYG.
-- `glass` 0–100 (default 0): glass sheen on every key face, with or
-  without a photo. Drawn as an inner top highlight
-  `rgba(255,255,255, glass/100 × 0.825)` (glass 100 = the old 150
-  effect; the whole 0–100 range is scaled 1.5×), multiplied by the
-  key-opacity alpha since the sheen sits on the key face, along the top edge plus a
-  softer inner bottom glow at 0.32× that alpha (page:
-  `inset 0 1px 0` + `inset 0 -9px 15px` at board scale), over the face
-  colour, under the label. Mechanical keeps its hard shadow and
+- `glass` 0–100 (default 0): strong glass on every key face, with or
+  without a photo. Inner top highlight
+  `rgba(255,255,255, min(1, glass/100 × 1.4 × keyAlpha))`, softer inner
+  bottom glow at 0.55× and top glow at 0.35× that alpha (page:
+  `inset 0 1px 0` + `inset 0 -14px 22px` + `inset 0 10px 18px` at board
+  scale), over the face colour, under the label, PLUS backdrop blur
+  `glass/100 × 12px` at 390px board width (scale linearly) with
+  saturate 1.7 behind the face. Mechanical keeps its hard shadow and
   Bordered keeps its bottom bevel in addition. Flat bare keys have no
-  face and get no sheen. Precompute the sheen drawable once at apply.
-- Any non-number or out-of-range `blur`/`glass` rejects the whole
+  face and get no sheen. **App: precompute once at apply** (blurred
+  background copy clipped to key shape, like `blur`); never per frame.
+- Any non-number or out-of-range `blur`/`glass`/`keyShadow`/`keyRoundness` rejects the whole
   file. Older files without them import as `blur: 0, glass: 0`
   (falling back to `background.blur`/`background.glass` when present).
   Page export always writes both top-level fields and mirrors them
   into `background` when a photo exists.
+
+## Key shadow & roundness (top level)
+
+```json
+{ "keyShadow": 40, "keyRoundness": 150 }
+```
+
+- `keyShadow` 0–100 (default 0): extra soft drop shadow under every
+  key face, `0 (0.4cqw×k) (0.8cqw×k) rgba(0,0,0,0.42×k)` where
+  `k = keyShadow/100` and cqw = board width/100. Mechanical keeps its
+  hard shadow in addition. **App support needed:** draw the shadow in
+  the key background drawable (precomputed), zero typing cost.
+- `keyRoundness` 0–200 (default 100): key corner radius multiplier,
+  `radius = styleDefaultRadius × keyRoundness/100` (Flat 0.85cqw,
+  Bordered/default 1.27cqw, Mechanical 1.17cqw, Rounded 42.8%/32.2%).
+  Bottom pill keys (symbols/space/enter in Flat/Rounded) stay pills.
+  **App support needed:** scale the key background corner radius;
+  visual only, never key size/gap/height.
+- Older files without them import as `keyShadow: 0, keyRoundness: 100`.
+  Page export always writes both top-level fields. Board blur slider
+  writes the existing `blur` field; Letter size writes `fontScale`;
+  Gradient angle writes `angle` — no new fields for those.
 
 ## Key opacity & letter opacity (top level, with or without a photo)
 
