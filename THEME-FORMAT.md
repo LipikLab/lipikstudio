@@ -429,7 +429,8 @@ and shadow untouched. The board, strip background, pattern and the
 spacebar photo artwork are affected by neither.
 
 - `letterOpacity` 0–100 (default 100): letter/icon alpha, literal
-  (`letterOpacity/100`, no curve), composited over the key face/board.
+  (`letterOpacity/100`, no curve; 20 = 0.20, 0 = invisible),
+  composited over the key face/board.
   Applies to every label colour source equally — theme `text`/`hint`,
   contrast-derived ink, `labelPainted`, Flat painted-to-label colour
   and the Enter ink. Any non-number or out-of-range value rejects the
@@ -457,8 +458,13 @@ spacebar photo artwork are affected by neither.
   rejects the whole file.
 - `specialOpacity` `{space, enter, symbols}` (default all `null`):
   each special key's own opacity 0–100, overriding
-  `specialKeyOpacity` for that key only (same alpha rule); `null`
-  follows `specialKeyOpacity`, else `keyOpacity`. Older files
+  `specialKeyOpacity` for that key only. A set value is **literal
+  alpha** (`value/100`, photo or not — no sqrt curve; the curve made
+  these sliders feel too weak), and the key's whole face stack
+  (border, bevel, shadow, glass sheen, snow cap, spacebar photo)
+  fades with it, so 0 leaves only the label. `null` follows
+  `specialKeyOpacity`, else `keyOpacity`, with the usual
+  literal-with-photo / sqrt-without-photo rule. Older files
   without it import as all-`null`. Any other value rejects the file.
 - Page export always writes all three top-level fields and mirrors
   them into `background` when a photo exists, so export → import →
