@@ -71,6 +71,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
 | `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols, shift, backspace}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
+| `styleSliders` | object | Per-key-style slider values `{flat, bordered, rounded, mechanical}` (see Per-style sliders). **App support needed**; older apps ignore it and use the top-level values. |
 | `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
@@ -404,6 +405,18 @@ keyboard rect incl. strip.
 { "stripBrightness": 50 }
 ```
 
+- `styleSliders` (default absent): every slider keeps its own value
+  per key style. Each present style entry carries `keyOpacity`,
+  `letterOpacity`, `glass`, `blur`, `fontScale`, `keyRoundness`,
+  `stripBrightness`, `angle`, `specialKeyOpacity`, `specialOpacity`,
+  `bgOpacity`/`bgZoom`/`bgPosX`/`bgPosY`,
+  `spaceOpacity`/`spaceZoom`/`spacePosX`/`spacePosY` and
+  `stripOpacity`/`stripZoom`/`stripPosX`/`stripPosY`, each in the
+  same range as its top-level field. Switching style restores that
+  style's values; a style with no entry starts from the current
+  values. Top-level fields always mirror the current style, so
+  older apps ignore this field and behave as before. Any other
+  value rejects the file.
 - `stripBrightness` 0–100 (default 50): when a background photo shows
   through the suggestion strip (no explicit strip colour, no strip
   photo), the strip area is dimmed to this percentage of the board's
