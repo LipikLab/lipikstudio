@@ -70,7 +70,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
-| `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
+| `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols}`, each 0–200 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
 | `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
@@ -457,10 +457,13 @@ spacebar photo artwork are affected by neither.
   `background.specialKeyOpacity`, else `null`. Any other value
   rejects the whole file.
 - `specialOpacity` `{space, enter, symbols}` (default all `null`):
-  each special key's own opacity 0–100, overriding
-  `specialKeyOpacity` for that key only. A set value is **literal
+  each special key's own opacity/strength 0–200, overriding
+  `specialKeyOpacity` for that key only. 0–100 is **literal
   alpha** (`value/100`, photo or not — no sqrt curve; the curve made
-  these sliders feel too weak), and the key's whole face stack
+  these sliders feel too weak). 100–200 keeps alpha at 1 and pushes
+  the colour itself stronger (saturation up, slightly deeper) with a
+  stronger, more visible border/shadow/bevel, so 200 is the hardest
+  reading of that key's colour. The key's whole face stack
   (border, bevel, shadow, glass sheen, snow cap, spacebar photo)
   fades with it, so 0 leaves only the label. `null` follows
   `specialKeyOpacity`, else `keyOpacity`, with the usual
