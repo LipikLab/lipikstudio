@@ -70,7 +70,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `blur` | number 0–80 | Blur under keys (see Blur & glass). |
 | `glass` | number 0–100 | Key glass sheen + backdrop blur (see Blur & glass). |
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
-| `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
+| `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols, shift, backspace}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
 | `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
@@ -101,7 +101,7 @@ A file with no `variants` is a day-only theme built from the top-level
   "gradient": true,
   "angle": 135,
   "painted": { "<keyId>": "#rrggbb" },
-  "special": { "space": null, "enter": "#rrggbb", "symbols": null },
+  "special": { "space": null, "enter": "#rrggbb", "symbols": null, "shift": null, "backspace": null },
   "textExplicit": false,
   "hintExplicit": false,
   "labelPainted": { "<keyId>": "#rrggbb" },
@@ -131,11 +131,13 @@ A file with no `variants` is a day-only theme built from the top-level
   whole file — numeric fields are never coerced from strings.
 - `painted` default `{}`. Keys are app key ids; unknown ids are ignored
   by the app but must be preserved on re-export if possible.
-- `special` default all `null`. Optional per-variant overrides for three
+- `special` default all `null`. Optional per-variant overrides for five
   keys only: `space` (spacebar), `enter` (Enter key), `symbols` (the
   ?123 / ?১২৩ key that opens the symbols board — not the ABC/কখগ return
-  key). Each value is `null` (use the usual colour: `key` for space,
-  `accent` for enter, `func` for symbols) or `#rrggbb`. Any other value
+  key), `shift` (Shift key), `backspace` (Backspace key). Each value is
+  `null` (use the usual colour: `key` for space, `accent` for enter,
+  `func` for symbols/shift/backspace) or `#rrggbb`. **App support
+  needed** for `shift`/`backspace`; older apps ignore those two keys. Any other value
   rejects the whole file. A special colour wins over `painted` for that
   key, in every style; shape, size and label ink rules stay as they are
   (label ink follows the same contrast rule as painted keys; Enter ink
@@ -456,7 +458,7 @@ spacebar photo artwork are affected by neither.
   with or without a photo. Older files fall back to
   `background.specialKeyOpacity`, else `null`. Any other value
   rejects the whole file.
-- `specialOpacity` `{space, enter, symbols}` (default all `null`):
+- `specialOpacity` `{space, enter, symbols, shift, backspace}` (default all `null`):
   each special key's own opacity/strength 0–100, overriding
   `specialKeyOpacity` for that key only. The full strength range is
   compressed into 0–100: 0–50 is **literal alpha x2** (`value/50`,
