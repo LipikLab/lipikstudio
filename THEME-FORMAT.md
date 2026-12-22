@@ -72,6 +72,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `keyRoundness` | number 0–300 | Key corner radius scale, 100 = style default (see Key roundness). |
 | `specialOpacity` | object | Per-special-key opacity `{space, enter, symbols, shift, backspace}`, each 0–100 or `null` (see Key opacity). **App support needed** for the per-key values; older apps ignore it and use `specialKeyOpacity`/`keyOpacity`. |
 | `styleSliders` | object | Per-key-style slider values `{flat, bordered, rounded, mechanical}` (see Per-style sliders). **App support needed**; older apps ignore it and use the top-level values. |
+| `boardOpacity` | number 0–100 | Whole board background opacity, literal alpha (see Board opacity). **App support needed**; older apps ignore it. |
 | `stripBrightness` | number 0–100 | Strip area brightness vs board when a background photo shows through, 50 = half as bright (see Strip brightness). **App support needed**; older apps ignore it. |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `stripPhoto` | object \| null | Suggestion strip photo, shared by both variants (see Strip photo). **App support needed**; older apps ignore it. |
@@ -408,7 +409,7 @@ keyboard rect incl. strip.
 - `styleSliders` (default absent): every slider keeps its own value
   per key style. Each present style entry carries `keyOpacity`,
   `letterOpacity`, `glass`, `blur`, `fontScale`, `keyRoundness`,
-  `stripBrightness`, `angle`, `specialKeyOpacity`, `specialOpacity`,
+  `stripBrightness`, `boardOpacity`, `angle`, `specialKeyOpacity`, `specialOpacity`,
   `bgOpacity`/`bgZoom`/`bgPosX`/`bgPosY`,
   `spaceOpacity`/`spaceZoom`/`spacePosX`/`spacePosY` and
   `stripOpacity`/`stripZoom`/`stripPosX`/`stripPosY`, each in the
@@ -426,6 +427,25 @@ keyboard rect incl. strip.
   strip area only; visual only.
 - Older files without it import as `stripBrightness: 50`.
   Page export always writes the top-level field.
+
+## Board opacity (top level)
+
+```json
+{ "boardOpacity": 100 }
+```
+
+- `boardOpacity` 0–100 (default 100): opacity of the whole board
+  background, literal alpha with no curve (20 = alpha 0.20, 0 =
+  fully transparent). It fades the board colour/gradient, the
+  background photo (multiplied with `background.opacity`), the board
+  pattern and the strip background (strip colour, strip photo and
+  strip dim overlay). Keys and letters are NOT faded — they keep
+  `keyOpacity` / `letterOpacity`. **App support needed:** apply the
+  alpha to the board background layers only; visual only, never key
+  size/gap/height or typing.
+- Older files without it import as `boardOpacity: 100`.
+  Page export always writes the top-level field, and the per-style
+  value rides in `styleSliders` like every other slider.
 
 ## Key opacity & letter opacity (top level, with or without a photo)
 
