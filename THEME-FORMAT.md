@@ -57,7 +57,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `uppercase` | boolean | English letters in capitals (see Font). |
 | `snowCap` | boolean | White snow cap band on every key face (see Font). |
 | `iconStyle` | string | One of `material`, `holo`, `rounded` — the app's exact icon sets (see Icon style). |
-| `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
+| `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. Mechanical themes are **built-in only** in the app (no import option for that style), so Lipik Studio offers no Download while Mechanical is the selected style; files it exports carry `flat`, `bordered` or `rounded` here. Older files may still say `mechanical`. |
 | `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
 | `angle` | number 0–360 | Day variant gradient angle (mirror). |
