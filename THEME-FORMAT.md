@@ -323,7 +323,10 @@ keyboard rect incl. strip.
   bytes; a larger photo is re-encoded at the highest JPEG quality that
   lands just under 500 KB (binary search on quality, max dimension
   3600×2700, dimensions shrink only if low quality still cannot fit).
-- `opacity` 10–100 (default 55): background image alpha = opacity/100,
+- `opacity` 10–100 (default 55): background image alpha = opacity/100
+  (the Studio "Adjust Brightness" step writes this field; crop
+  pinch/drag writes `zoom`/`posX`/`posY`. Background photo applies
+  in Flat/Bordered/Rounded only, never Mechanical),
   composited over the board colour/gradient.
 - `keyOpacity` inside `background` mirrors the top-level value below
   for older readers; the top-level value wins when both are present.
