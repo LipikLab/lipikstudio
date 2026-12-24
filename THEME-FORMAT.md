@@ -52,7 +52,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `author` | string | Creator name, may be empty. Non-string rejects the file; longer than 40 chars truncates. Shown in the import preview and theme list ("by <author>") when non-empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
 | `numberRow` | boolean | Show the 1–0 row above the letters (see Number row). |
-| `fontScale` | number | Letter size scale, 0.4–1.6 (see Font). |
+| `fontScale` | number | Always `1` when written by Lipik Studio (see Font). Letter size is app-controlled, never theme-controlled. |
 | `showHints` | boolean | Show small corner hints on keys (see Font). |
 | `uppercase` | boolean | English letters in capitals (see Font). |
 | `snowCap` | boolean | White snow cap band on every key face (see Font). |
@@ -229,16 +229,21 @@ have no Bangla glyphs, so Bangla letters
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
-- `fontScale` default `1`, range 0.4–1.6: validated and preserved
-  on round-trip, but **ignored for sizing in the app** (v473,
-  vc4552): the app's own key-letter size and suggestion size
-  settings always win. Only the font face and its intrinsic
+- `fontScale` is **always written as `1`** by Lipik Studio (user
+  decision 2026-12-24: the page has no Letter size slider; letter
+  and suggestion size change only from the app's own sliders, and
+  are the same for every theme). On import an older file's value
+  (valid range 0.4–1.6) is validated, then **ignored and
+  normalized to `1`** — in the app (v473, vc4552: the app's own
+  key-letter size and suggestion size settings always win) and in
+  the Studio preview alike. Only the font face and its intrinsic
   scale below apply, on top of the app setting. Any non-number
   or out-of-range value rejects the whole file. It never changes
   key size or shape.
 - Intrinsic font scale (wide display fonts render far larger than a
-  normal font at the same px size; the importer MUST multiply by
-  this on top of `fontScale`): `Press Start 2P` 0.58, `Doto` 0.95, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
+  normal font at the same px size; the importer and the Studio
+  preview MUST both multiply by exactly this, so preview letters
+  and suggestion text match the app at its default size): `Press Start 2P` 0.58, `Doto` 0.95, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
   `Hadi Sketch` 0.80, `Galada` 0.88, `Baloo Da 2` 0.92, `Atma`
   0.95, `Poppins` 0.95, every other font 1.
 - `showHints` default `true`: when `false`, corner hints are hidden
@@ -397,8 +402,9 @@ keyboard rect incl. strip.
   visual only, never key size/gap/height.
 - Older files without it import as `keyRoundness: 100`.
   Page export always writes the top-level field. Board blur slider
-  writes the existing `blur` field; Letter size writes `fontScale`;
-  Gradient angle writes `angle` — no new fields for those.
+  writes the existing `blur` field; Gradient angle writes `angle`
+  — no new fields for those. There is no Letter size slider;
+  `fontScale` is always exported as `1` (see Font).
 
 ## Strip brightness (top level)
 
@@ -408,7 +414,9 @@ keyboard rect incl. strip.
 
 - `styleSliders` (default absent): every slider keeps its own value
   per key style. Each present style entry carries `keyOpacity`,
-  `letterOpacity`, `glass`, `blur`, `fontScale`, `keyRoundness`,
+  `letterOpacity`, `glass`, `blur`, `fontScale` (always `1`; an
+  older file's per-style value is ignored and normalized to `1`,
+  never a rejection), `keyRoundness`,
   `stripBrightness`, `boardOpacity`, `angle`, `specialKeyOpacity`, `specialOpacity`,
   `bgOpacity`/`bgZoom`/`bgPosX`/`bgPosY`,
   `spaceOpacity`/`spaceZoom`/`spacePosX`/`spacePosY` and
