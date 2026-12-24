@@ -236,16 +236,17 @@ have no Bangla glyphs, so Bangla letters
   (valid range 0.4–1.6) is validated, then **ignored and
   normalized to `1`** — in the app (v473, vc4552: the app's own
   key-letter size and suggestion size settings always win) and in
-  the Studio preview alike. Only the font face and its intrinsic
-  scale below apply, on top of the app setting. Any non-number
-  or out-of-range value rejects the whole file. It never changes
-  key size or shape.
-- Intrinsic font scale (wide display fonts render far larger than a
-  normal font at the same px size; the importer and the Studio
-  preview MUST both multiply by exactly this, so preview letters
-  and suggestion text match the app at its default size): `Press Start 2P` 0.58, `Doto` 0.95, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
-  `Hadi Sketch` 0.80, `Galada` 0.88, `Baloo Da 2` 0.92, `Atma`
-  0.95, `Poppins` 0.95, every other font 1.
+  the Studio preview alike. Only the font face applies, on top of
+  the app setting. Any non-number or out-of-range value rejects
+  the whole file. It never changes key size or shape.
+- No intrinsic font scale (user decision 2026-12-24): every font —
+  `Press Start 2P`, the Hadi family, `Galada`, all of them —
+  renders key letters, hints and suggestion text at exactly the
+  app's own nominal size, in the app and in the Studio preview
+  alike. A theme changes the font face only, never the size;
+  letter/suggestion size changes only from the app's own sliders.
+  (Earlier versions multiplied some fonts by 0.58–0.95; that
+  multiplier is removed everywhere.)
 - `showHints` default `true`: when `false`, corner hints are hidden
   while this theme is active. `uppercase` default `false`: when
   `true`, English/Phonetic single letters and the spacebar language
